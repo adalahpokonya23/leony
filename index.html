@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leony Ayu Diani · Personal Website</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', Roboto, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(145deg, #E6F0FA 0%, #B8D8F0 100%);
+            color: #1A3B4F;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* WARNA TEMA: BIRU tegas & hangat */
+        :root {
+            --tegas: #1E4A6F;      /* biru tua tegas */
+            --hangat: #7AB2D6;     /* biru muda hangat */
+            --soft-bg: #F0F8FF;
+            --card-bg: #FFFFFFF2;
+            --border-biru: #3A7CA5;
+            --text-dark: #0A2A3A;
+            --aksen: #FFD966;       /* aksen kuning hangat sebagai variasi */
+        }
+
+        /* NAVIGASI */
+        nav {
+            background-color: #FFFFFF;
+            padding: 1rem 2rem;
+            box-shadow: 0 8px 20px rgba(0, 60, 100, 0.15);
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            border-bottom: 5px solid var(--tegas);
+        }
+
+        nav a {
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.3rem;
+            color: var(--tegas);
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+            background-color: #EFF7FF;
+        }
+
+        nav a:hover {
+            background-color: var(--hangat);
+            color: #0A2A3A;
+            border-color: var(--tegas);
+            transform: translateY(-2px);
+        }
+
+        nav a.active {
+            background-color: var(--tegas);
+            color: white;
+            border-color: var(--aksen);
+        }
+
+        /* MAIN CONTENT - setiap halaman penuh tanpa scroll */
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            min-height: calc(100vh - 160px); /* Tinggi penuh - nav & footer */
+        }
+
+        /* HALAMAN (masing-masing tampil sendiri) */
+        .page {
+            width: 100%;
+            max-width: 1200px;
+            background-color: var(--card-bg);
+            backdrop-filter: blur(4px);
+            border-radius: 40px;
+            padding: 2.5rem;
+            box-shadow: 0 25px 40px -10px rgba(0, 50, 80, 0.3);
+            border: 4px solid var(--tegas);
+            display: none; /* default hidden */
+        }
+
+        .page.active-page {
+            display: block; /* hanya halaman aktif yang tampil */
+        }
+
+        /* Judul halaman */
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--tegas);
+            margin-bottom: 2rem;
+            border-left: 12px solid var(--aksen);
+            padding-left: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .page-title i {
+            color: var(--tegas);
+            font-size: 2.2rem;
+        }
+
+        /* ----- BERANDA dengan FOTO ----- */
+        .profile-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            background: #F4FAFF;
+            padding: 2rem;
+            border-radius: 40px;
+            border: 3px solid var(--border-biru);
+        }
+
+        .foto-diri {
+            width: 240px;
+            height: 240px;
+            border-radius: 50% 30% 50% 30%;
+            background: linear-gradient(135deg, var(--tegas), var(--hangat));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border: 6px solid white;
+            box-shadow: 20px 20px 0 #9FC5E8;
+        }
+
+        .foto-diri img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .intro-text h1 {
+            font-size: 3.2rem;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .intro-text .tagline {
+            font-size: 1.4rem;
+            background: var(--tegas);
+            color: white;
+            display: inline-block;
+            padding: 0.5rem 2rem;
+            border-radius: 60px;
+            margin: 0.8rem 0 1rem 0;
+        }
+
+        .intro-text p {
+            font-size: 1.2rem;
+            max-width: 600px;
+        }
+
+        /* ----- TENTANG (about) ----- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            background: #F4FAFF;
+            padding: 2rem;
+            border-radius: 40px;
+            border: 3px solid var(--border-biru);
+        }
+
+        .about-desc {
+            background: white;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 8px 8px 0 #B7D7F0;
+        }
+
+        .about-desc h2 {
+            color: var(--tegas);
+            margin-bottom: 1.2rem;
+            font-size: 1.8rem;
+        }
+
+        .about-desc p {
+            margin-bottom: 1rem;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        .data-list {
+            list-style: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 30px;
+            box-shadow: 8px 8px 0 #B7D7F0;
+        }
+
+        .data-list li {
+            margin-bottom: 1rem;
+            font-size: 1.15rem;
+            border-bottom: 2px dashed var(--hangat);
+            padding-bottom: 0.7rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .data-list i {
+            color: var(--tegas);
+            width: 28px;
+            font-size: 1.4rem;
+        }
+
+        /* ----- HOBI + SERTIFIKAT (BERSAMPINGAN) ----- */
+        .hobi-sertifikat-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        .hobi-kiri {
+            flex: 2 1 400px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .hobi-card {
+            flex: 1 1 200px;
+            background: #F4FAFF;
+            border: 3px solid var(--tegas);
+            border-radius: 40px 15px 40px 15px;
+            padding: 2rem 1.2rem;
+            text-align: center;
+            box-shadow: 10px 10px 0 #9FC5E8;
+        }
+
+        .hobi-card i {
+            font-size: 3.8rem;
+            color: var(--tegas);
+            margin-bottom: 1rem;
+        }
+
+        .hobi-card h3 {
+            font-size: 2rem;
+            color: var(--text-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .sertifikat-kanan {
+            flex: 1 1 300px;
+            background: #E1F0FA;
+            border: 3px solid var(--tegas);
+            border-radius: 40px;
+            padding: 2rem 1.5rem;
+            box-shadow: 15px 15px 0 #9FC5E8;
+        }
+
+        .sertifikat-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+        }
+
+        .sertifikat-header i {
+            font-size: 3.5rem;
+            color: var(--tegas);
+        }
+
+        .sertifikat-header h2 {
+            color: var(--tegas);
+            font-size: 2rem;
+        }
+
+        .sertifikat-gambar {
+            background: white;
+            border-radius: 30px;
+            padding: 1rem;
+            text-align: center;
+            border: 3px dashed var(--tegas);
+            margin: 1.5rem 0;
+        }
+
+        .sertifikat-gambar img {
+            max-width: 100%;
+            max-height: 160px;
+            border-radius: 16px;
+        }
+
+        .sertifikat-kanan p {
+            background: white;
+            padding: 0.7rem;
+            border-radius: 50px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        /* ----- KONTAK ----- */
+        .contact-container {
+            background: #F4FAFF;
+            padding: 2.5rem;
+            border-radius: 40px;
+            border: 3px solid var(--border-biru);
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .contact-card {
+            background: white;
+            border: 3px solid var(--tegas);
+            border-radius: 80px 20px 80px 20px;
+            padding: 1.5rem 2.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            font-size: 1.3rem;
+            box-shadow: 8px 8px 0 #9FC5E8;
+            flex: 1 1 250px;
+        }
+
+        .contact-card i {
+            font-size: 2.5rem;
+            color: var(--tegas);
+        }
+
+        .contact-card a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+        }
+
+        .contact-card a:hover {
+            color: var(--tegas);
+            text-decoration: underline;
+        }
+
+        .prestasi-box {
+            background: #FFFAF0;
+            border: 3px solid var(--tegas);
+            border-radius: 40px;
+            padding: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .prestasi-box i {
+            font-size: 3.5rem;
+            color: var(--tegas);
+        }
+
+        .prestasi-box span {
+            font-size: 1.3rem;
+            font-weight: 500;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #1E4A6F;
+            color: white;
+            text-align: center;
+            padding: 1.2rem;
+            border-top: 5px solid #FFD966;
+        }
+
+        /* responsif */
+        @media (max-width: 700px) {
+            .profile-container { flex-direction: column; text-align: center; }
+            .about-grid { grid-template-columns: 1fr; }
+            .page { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGASI MENU -->
+    <nav>
+        <a href="#" class="menu-link active" data-page="beranda">Beranda</a>
+        <a href="#" class="menu-link" data-page="tentang">Tentang</a>
+        <a href="#" class="menu-link" data-page="hobi">Hobi</a>
+        <a href="#" class="menu-link" data-page="kontak">Kontak</a>
+    </nav>
+
+    <!-- MAIN CONTENT - halaman berganti tanpa scroll -->
+    <main>
+        <!-- HALAMAN BERANDA -->
+        <div id="beranda" class="page active-page">
+            <div class="page-title">
+                <i class="fas fa-home"></i>
+                <span>Beranda</span>
+            </div>
+            <div class="profile-container">
+                <div class="foto-diri">
+                    <!-- Foto diri Leony (placeholder berupa ilustrasi) -->
+                    <img src="leon 1.jpeg"
+                         alt="Foto Leony Ayu Diani">
+                </div>
+                <div class="intro-text">
+                    <h1>Leony Ayu Diani</h1>
+                    <div class="tagline">Siswi SMAN 1 Kalianda</div>
+                    <p><i class="fas fa-quote-left" style="color: var(--tegas);"></i> Halo, perkenalkan saya Leony. Seorang siswa aktif yang suka organisasi, membaca, dan jalan-jalan.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- HALAMAN TENTANG -->
+        <div id="tentang" class="page">
+            <div class="page-title">
+                <i class="fas fa-user-graduate"></i>
+                <span>Tentang Saya</span>
+            </div>
+            <div class="about-grid">
+                <div class="about-desc">
+                    <h2>Leony Ayu Diani</h2>
+                    <p>Halo, perkenalkan saya Leony Ayu Diani. Saya seorang siswa di SMAN 1 Kalianda, saya aktif di beberapa organisasi seperti OSIS dan PIK-R. Saya merupakan anak kedua dari 2 bersaudara. Saya cukup menyukai hal-hal yang menarik seperti jalan-jalan dan mencari hal baru.</p>
+                    <p>Saya percaya bahwa masa muda adalah waktu terbaik untuk belajar, bersosialisasi, dan mengeksplorasi hal-hal positif.</p>
+                </div>
+                <ul class="data-list">
+                    <li><i class="fas fa-user"></i> Nama: Leony Ayu Diani</li>
+                    <li><i class="fas fa-school"></i> SMAN 1 Kalianda</li>
+                    <li><i class="fas fa-users"></i> Organisasi: OSIS, PIK-R</li>
+                    <li><i class="fas fa-birthday-cake"></i> Anak ke-2 dari 2 bersaudara</li>
+                    <li><i class="fas fa-heart"></i> Hobi: Membaca & Jalan-jalan</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- HALAMAN HOBI + SERTIFIKAT -->
+        <div id="hobi" class="page">
+            <div class="page-title">
+                <i class="fas fa-heart"></i>
+                <span>Hobi & Prestasi</span>
+            </div>
+            <div class="hobi-sertifikat-row">
+                <!-- Kiri: Hobi -->
+                <div class="hobi-kiri">
+                    <div class="hobi-card">
+                        <i class="fas fa-book-open"></i>
+                        <h3>Membaca</h3>
+                        <p>Novel.</p>
+                    </div>
+                    <div class="hobi-card">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Jalan-jalan</h3>
+                        <p>Menikmati alam, pantai, dan tempat baru. Setiap perjalanan ada cerita.</p>
+                    </div>
+                </div>
+                <!-- Kanan: Sertifikat Hafalan Juz 30 -->
+                <div class="sertifikat-kanan">
+                    <div class="sertifikat-header">
+                        <i class="fas fa-certificate"></i>
+                        <h2>Hafalan Juz 30</h2>
+                    </div>
+                    <div class="sertifikat-gambar">
+                        <img src="leon 2.jpeg"
+                             alt="Sertifikat Hafalan Juz 30">
+                    </div>
+                    <p>Penghargaan dari TPA / Pesantren Kilat</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- HALAMAN KONTAK -->
+        <div id="kontak" class="page">
+            <div class="page-title">
+                <i class="fas fa-address-card"></i>
+                <span>Kontak & Media</span>
+            </div>
+            <div class="contact-container">
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <i class="fab fa-instagram"></i>
+                        <a href="https://instagram.com/Leony_diann" target="_blank">@Leony_diann</a>
+                    </div>
+                    <div class="contact-card">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/6283114707557" target="_blank">083114707557</a>
+                    </div>
+                    <div class="contact-card">
+                        <i class="far fa-envelope"></i>
+                        <a href="mailto:lionidian66@gmail.com">lionidian66@gmail.com</a>
+                    </div>
+                </div>
+
+                <div class="prestasi-box">
+                    <i class="fas fa-trophy"></i>
+                    <span><strong>Prestasi:</strong> Hafalan Juz 30 · Aktif di OSIS & PIK-R</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p> Leony Ayu Diani · SMAN 1 Kalianda</p>
+    </footer>
+
+    <!-- SCRIPT untuk mengganti halaman (TANPA SCROLL) -->
+    <script>
+        // Ambil semua link menu
+        const menuLinks = document.querySelectorAll('.menu-link');
+        const pages = document.querySelectorAll('.page');
+
+        // Fungsi untuk menampilkan halaman tertentu dan hide lainnya
+        function showPage(pageId) {
+            // Sembunyikan semua halaman
+            pages.forEach(page => {
+                page.classList.remove('active-page');
+            });
+            
+            // Tampilkan halaman yang dipilih
+            const activePage = document.getElementById(pageId);
+            if (activePage) {
+                activePage.classList.add('active-page');
+            }
+
+            // Update class active di menu
+            menuLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // Tambahkan event listener ke setiap menu link
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault(); // Mencegah reload
+                const pageId = this.getAttribute('data-page');
+                showPage(pageId);
+                
+                // Update URL hash tanpa scroll
+                history.pushState(null, null, `#${pageId}`);
+            });
+        });
+
+        // Cek hash URL saat pertama kali load
+        window.addEventListener('load', function() {
+            const hash = window.location.hash.substring(1); // hapus #
+            if (hash && ['beranda', 'tentang', 'hobi', 'kontak'].includes(hash)) {
+                showPage(hash);
+            } else {
+                showPage('beranda'); // default ke beranda
+            }
+        });
+
+        // Handle saat user tekan tombol back/forward
+        window.addEventListener('popstate', function() {
+            const hash = window.location.hash.substring(1);
+            if (hash && ['beranda', 'tentang', 'hobi', 'kontak'].includes(hash)) {
+                showPage(hash);
+            } else {
+                showPage('beranda');
+            }
+        });
+    </script>
+</body>
+</html>
